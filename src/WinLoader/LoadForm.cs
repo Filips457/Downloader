@@ -57,6 +57,10 @@ public partial class LoadForm : Form
 				gridView.Rows.Add(row.FormatId);
 			}
 		}
+		catch (Exception ex)
+		{
+			MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
 		finally
 		{
 			btnInfo.Enabled = true;
@@ -89,7 +93,11 @@ public partial class LoadForm : Form
 
 			var res = await downloadServ.Download(options, progressBar);
 
-			MessageBox.Show(res);
+			MessageBox.Show(res, "Скачано", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 		finally
 		{

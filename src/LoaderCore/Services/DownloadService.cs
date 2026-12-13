@@ -65,6 +65,10 @@ public class DownloadService
 	{
 		ValidateLink(downloadOptions.Link);
 
+		if (downloadOptions.DownloadMode == DownloadMode.None &&
+			downloadOptions.SubtitlesMode == SubtitlesMode.None)
+			throw new ArgumentNullException("Nothing do download");
+
 		if (downloadOptions.DownloadMode.HasFlag(DownloadMode.Audio) &&
 			string.IsNullOrWhiteSpace(downloadOptions.AudioQuality))
 			throw new ArgumentNullException("audio is empty");
