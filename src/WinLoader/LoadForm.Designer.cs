@@ -37,6 +37,11 @@ partial class LoadForm
 		tblPnlDownload = new TableLayoutPanel();
 		gridView = new DataGridView();
 		cId = new DataGridViewTextBoxColumn();
+		cResolution = new DataGridViewTextBoxColumn();
+		cExtension = new DataGridViewTextBoxColumn();
+		cFrameRate = new DataGridViewTextBoxColumn();
+		cFileSize = new DataGridViewTextBoxColumn();
+		cLanguage = new DataGridViewTextBoxColumn();
 		panelDownload = new Panel();
 		btnSettings = new Button();
 		tbTo = new TextBox();
@@ -168,7 +173,7 @@ partial class LoadForm
 		gridView.AllowUserToDeleteRows = false;
 		gridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 		gridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-		gridView.Columns.AddRange(new DataGridViewColumn[] { cId });
+		gridView.Columns.AddRange(new DataGridViewColumn[] { cId, cResolution, cExtension, cFrameRate, cFileSize, cLanguage });
 		gridView.Location = new Point(5, 0);
 		gridView.Margin = new Padding(5, 0, 0, 0);
 		gridView.Name = "gridView";
@@ -185,6 +190,46 @@ partial class LoadForm
 		cId.Name = "cId";
 		cId.ReadOnly = true;
 		cId.Width = 125;
+		// 
+		// cResolution
+		// 
+		cResolution.HeaderText = "Качество";
+		cResolution.MinimumWidth = 6;
+		cResolution.Name = "cResolution";
+		cResolution.ReadOnly = true;
+		cResolution.Width = 125;
+		// 
+		// cExtension
+		// 
+		cExtension.HeaderText = "Расширение";
+		cExtension.MinimumWidth = 6;
+		cExtension.Name = "cExtension";
+		cExtension.ReadOnly = true;
+		cExtension.Width = 125;
+		// 
+		// cFrameRate
+		// 
+		cFrameRate.HeaderText = "FPS";
+		cFrameRate.MinimumWidth = 6;
+		cFrameRate.Name = "cFrameRate";
+		cFrameRate.ReadOnly = true;
+		cFrameRate.Width = 125;
+		// 
+		// cFileSize
+		// 
+		cFileSize.HeaderText = "Размер";
+		cFileSize.MinimumWidth = 6;
+		cFileSize.Name = "cFileSize";
+		cFileSize.ReadOnly = true;
+		cFileSize.Width = 125;
+		// 
+		// cLanguage
+		// 
+		cLanguage.HeaderText = "Язык";
+		cLanguage.MinimumWidth = 6;
+		cLanguage.Name = "cLanguage";
+		cLanguage.ReadOnly = true;
+		cLanguage.Width = 125;
 		// 
 		// panelDownload
 		// 
@@ -210,7 +255,6 @@ partial class LoadForm
 		// 
 		// btnSettings
 		// 
-		btnSettings.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 		btnSettings.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
 		btnSettings.Location = new Point(10, 235);
 		btnSettings.Name = "btnSettings";
@@ -391,7 +435,6 @@ partial class LoadForm
 	private Label lVideo;
 	private TableLayoutPanel tblPnlDownload;
 	private DataGridView gridView;
-	private DataGridViewTextBoxColumn cId;
 	private Panel panelDownload;
 	private Label lSubtitles;
 	private TextBox tbSubLang;
@@ -401,4 +444,10 @@ partial class LoadForm
 	private TextBox tbTo;
 	private TextBox tbFrom;
 	private Button btnSettings;
+	private DataGridViewTextBoxColumn cId;
+	private DataGridViewTextBoxColumn cResolution;
+	private DataGridViewTextBoxColumn cExtension;
+	private DataGridViewTextBoxColumn cFrameRate;
+	private DataGridViewTextBoxColumn cFileSize;
+	private DataGridViewTextBoxColumn cLanguage;
 }

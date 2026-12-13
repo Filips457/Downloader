@@ -54,8 +54,15 @@ public partial class LoadForm : Form
 
 			foreach (var row in info.Formats)
 			{
-				gridView.Rows.Add(row.FormatId);
+				gridView.Rows.Add(row.FormatId, row.Resolution, row.Extension,
+					row.FrameRate ?? 0, row.FileSize ?? 0, row.Language);
 			}
+
+			var duration = info.Duration != null ? TimeSpan.FromSeconds((int)info.Duration).ToString(@"hh\:mm\:ss") : string.Empty;
+
+			MessageBox.Show(string.Join('\n',
+				$"Название: {info.Title}",
+				$"Длительность: {duration}"));
 		}
 		catch (Exception ex)
 		{
