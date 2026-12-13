@@ -38,6 +38,7 @@ partial class LoadForm
 		gridView = new DataGridView();
 		cId = new DataGridViewTextBoxColumn();
 		panelDownload = new Panel();
+		btnSettings = new Button();
 		tbTo = new TextBox();
 		tbFrom = new TextBox();
 		lTo = new Label();
@@ -188,6 +189,7 @@ partial class LoadForm
 		// panelDownload
 		// 
 		panelDownload.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+		panelDownload.Controls.Add(btnSettings);
 		panelDownload.Controls.Add(tbTo);
 		panelDownload.Controls.Add(tbFrom);
 		panelDownload.Controls.Add(lTo);
@@ -206,10 +208,21 @@ partial class LoadForm
 		panelDownload.Size = new Size(382, 391);
 		panelDownload.TabIndex = 1;
 		// 
+		// btnSettings
+		// 
+		btnSettings.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+		btnSettings.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+		btnSettings.Location = new Point(10, 235);
+		btnSettings.Name = "btnSettings";
+		btnSettings.Size = new Size(165, 40);
+		btnSettings.TabIndex = 13;
+		btnSettings.Text = "Настройки";
+		btnSettings.UseVisualStyleBackColor = true;
+		btnSettings.Click += btnSettings_Click;
+		// 
 		// tbTo
 		// 
 		tbTo.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-		tbTo.Enabled = false;
 		tbTo.Font = new Font("Segoe UI", 10F);
 		tbTo.Location = new Point(50, 190);
 		tbTo.Name = "tbTo";
@@ -219,7 +232,6 @@ partial class LoadForm
 		// tbFrom
 		// 
 		tbFrom.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-		tbFrom.Enabled = false;
 		tbFrom.Font = new Font("Segoe UI", 10F);
 		tbFrom.Location = new Point(50, 145);
 		tbFrom.Name = "tbFrom";
@@ -388,4 +400,5 @@ partial class LoadForm
 	private Label lFrom;
 	private TextBox tbTo;
 	private TextBox tbFrom;
+	private Button btnSettings;
 }

@@ -12,22 +12,54 @@ public partial class LoadForm : Form
 	public LoadForm()
 	{
 		InitializeComponent();
+		InitializeToolTip();
 
 		settingsServ = new SettingsService();
 		downloadServ = new DownloadService(settingsServ);
 
 		cbSubtitles.SelectedIndex = 0;
+
+		InitializeToolTip();
+	}
+
+	private void InitializeToolTip()
+	{
+		var toolTip = new ToolTip();
+
+		toolTip.SetToolTip(tbLink, "Введите ссылку для скачивания");
+		toolTip.SetToolTip(btnInfo, "Получить информацию о видео в таблице");
+		toolTip.SetToolTip(tbVideo, "Введите качество видео");
+		toolTip.SetToolTip(tbAudio, "Введите качество аудио");
+		toolTip.SetToolTip(cbVideo, "Скачивать ли видео");
+		toolTip.SetToolTip(cbAudio, "Скачивать ли аудио");
+		toolTip.SetToolTip(tbSubLang, "Введите язык субтитров\n\"all\" для всех языков");
+		toolTip.SetToolTip(cbSubtitles, string.Join('\n', "Нет - не скачивает сутбитры",
+			"Файлом - скачивает субтитры отдельным файлом",
+			"Зашит - скачивает субтитры в скачиваемый файл"));
+		toolTip.SetToolTip(tbFrom, "С какой секунды скачивать");
+		toolTip.SetToolTip(tbTo, "До какой секунды скачивать");
+		toolTip.SetToolTip(btnSettings, "Открывает окно настроек переменных");
+		toolTip.SetToolTip(lName, "я так назвал и оно возможно работает");
 	}
 
 	private async void btnInfo_Click(object sender, EventArgs e)
 	{
-		var info = await downloadServ.GetInfo(tbLink.Text);
+		btnInfo.Enabled = false;
 
-		gridView.Rows.Clear();
-
-		foreach (var row in info.Formats)
+		try
 		{
-			gridView.Rows.Add(row.FormatId);
+			var info = await downloadServ.GetInfo(tbLink.Text);
+
+			gridView.Rows.Clear();
+
+			foreach (var row in info.Formats)
+			{
+				gridView.Rows.Add(row.FormatId);
+			}
+		}
+		finally
+		{
+			btnInfo.Enabled = true;
 		}
 	}
 
@@ -37,7 +69,7 @@ public partial class LoadForm : Form
 
 		var progressBar = new Progress<DownloadProgress>(p =>
 		{
-			lName.Text = $"WinLoader {p.Progress * 100}%";
+			btnDownload.Text = $"Скачать {p.Progress * 100:F2}%";
 		});
 
 		try
@@ -62,6 +94,12 @@ public partial class LoadForm : Form
 		finally
 		{
 			btnDownload.Enabled = true;
+			btnDownload.Text = "Скачать";
 		}
+	}
+
+	private void btnSettings_Click(object sender, EventArgs e)
+	{
+		new SettingsForm(this, settingsServ).Show();
 	}
 }

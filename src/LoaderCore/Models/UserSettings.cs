@@ -9,4 +9,6 @@ public class UserSettings
 	public string YtDlpPath { get; set; } = string.Empty;
 
 	public string JsRuntimePath { get; set; } = string.Empty;
+
+	public string JsRuntimeName { get; set; } = string.Empty;
 }

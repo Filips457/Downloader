@@ -39,7 +39,7 @@ public class DownloadService
 		var options = new OptionSet()
 		{
 			Output = Path.Combine(settingsServ.UserSettings.SavePath, "%(title)s.%(ext)s"),
-			JsRuntimes = settingsServ.UserSettings.JsRuntimePath,
+			JsRuntimes = $"{settingsServ.UserSettings.JsRuntimeName}:{settingsServ.UserSettings.JsRuntimePath}",
 		};
 
 		ValidateOptions(downloadOptions);
@@ -85,7 +85,11 @@ public class DownloadService
 				downloadOptions.SubtitlesMode == SubtitlesMode.Embedded);
 
 		if (downloadOptions.LoadFromSec != 0 || downloadOptions.LoadToSec != 0)
-			options.DownloadSections = $"*{downloadOptions.LoadFromSec}-{downloadOptions.LoadToSec}";
+		{
+			var to = downloadOptions.LoadToSec == 0 ? "inf" : downloadOptions.LoadToSec.ToString();
+			options.DownloadSections = $"*{downloadOptions.LoadFromSec}-{to}";
+			options.ForceKeyframesAtCuts = true;
+		}
 
 		if (downloadOptions.DownloadMode == DownloadMode.None)
 		{
@@ -119,7 +123,8 @@ public class DownloadService
 
 		if (isSubEmbedded)
 		{
-			options.EmbedSubs = isSubEmbedded;
+			options.EmbedSubs = true;
+			options.NoKeepVideo = true;
 		}
 		else
 		{
